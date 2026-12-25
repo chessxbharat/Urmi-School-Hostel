@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Attendance</title>
+<style>
+:root{color-scheme:light;--bg:#eef2f6;--card:#fff;--ink:#132a40;--mut:#5b6b7c;--line:#d3dde6;--acc:#0b6e69;--head:#123049;--good:#137a43;--bad:#bd2f2f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e1822;--card:#172533;--ink:#e6eef5;--mut:#9cafc0;--line:#2d4154;--acc:#2aa79f;--head:#0a2236;--good:#4cc783;--bad:#ff7b72}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e1822;--card:#172533;--ink:#e6eef5;--mut:#9cafc0;--line:#2d4154;--acc:#2aa79f;--head:#0a2236;--good:#4cc783;--bad:#ff7b72}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px Figtree,system-ui,sans-serif}
+header{background:var(--head);color:#fff;padding:12px 16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}header b{font-size:19px}header small{display:block;opacity:.85}
+nav{display:flex;overflow-x:auto;background:var(--card);border-bottom:1px solid var(--line)}
+button{font:600 14px Figtree,system-ui;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:9px 14px;cursor:pointer}
+button.p,button.on{background:var(--acc);border-color:var(--acc);color:#fff}button:disabled{opacity:.4;cursor:default}
+nav button{border:0;border-radius:0;white-space:nowrap}
+main{padding:14px;max-width:1100px;margin:auto}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.narrow{max-width:360px;margin:8vh auto}
+label{display:block;font-weight:600;margin:10px 0 4px}
+input,select{width:100%;font:16px Figtree,system-ui;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+input:disabled{opacity:.65}.r{display:flex;flex-wrap:wrap;gap:6px}.r button{padding:7px 12px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 14px}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+dialog{width:min(760px,96vw);max-height:90vh;border:0;border-radius:14px;background:var(--card);color:var(--ink);padding:18px}dialog::backdrop{background:#0009}
+.good{color:var(--good)}.bad{color:var(--bad)}.mut{color:var(--mut)}#msg{color:var(--bad);font-weight:600;min-height:20px}
+nav a{padding:10px 14px;color:var(--ink);text-decoration:none;font-weight:600;white-space:nowrap}nav a.on{background:var(--acc);color:#fff}</style></head>
+<body><div id="app"><p style="padding:20px">Loading…</p></div><dialog id="dlg"></dialog>
+<script>(()=>{let e='';const show=()=>{const a=document.getElementById('app');if(a&&a.textContent.includes('Loading'))a.innerHTML='<div class="box narrow"><h3>Page could not start</h3><p id="why"></p><p>Check: internet, Firestore Database created, rules published, Email/Password enabled. Send a screenshot of this message.</p></div>',document.getElementById('why').textContent=e||'No reply from Firebase after 15 seconds.'};addEventListener('error',x=>{e=x.message;show()});addEventListener('unhandledrejection',x=>{e=String(x.reason&&x.reason.message||x.reason);show()});setTimeout(show,15000)})()</script>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const today=()=>new Date().toLocaleDateString('en-GB');
+const iso=d=>d.split('/').reverse().join('-');
+const valid=d=>{const x=new Date(iso(d));return /^\d\d\/\d\d\/\d{4}$/.test(d)&&!isNaN(x)&&x.toISOString().slice(0,10)==iso(d)};
+const title=s=>s.toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase());
+const pinIn=id=>`<input id="${id}" type="password" inputmode="numeric" maxlength="6" autocomplete="off" oninput="this.value=this.value.replace(/\\D/g,'')">`;
+const dateIn=(id,v='')=>`<div style="display:flex;gap:6px"><input id="${id}" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY" value="${v}" oninput="slash(this)"><input type="date" style="width:48px" aria-label="Calendar" onchange="if(this.value){const t=this.previousElementSibling;t.value=this.value.split('-').reverse().join('/');t.oninput()}"></div>`;
+function slash(e){const d=e.value.replace(/\D/g,'').slice(0,8);e.value=[d.slice(0,2),d.slice(2,4),d.slice(4)].filter(Boolean).join('/');if(e.id=='f_dob')form.dob=e.value}
+function alertBox(t,yes){const d=$('#dlg');d.innerHTML=`<p>${t}</p><div class="r">${yes?'<button class="p" id="yes">Confirm</button>':''}<button onclick="dlg.close()">Close</button></div>`;d.open||d.showModal();if(yes)$('#yes').onclick=()=>{d.close();yes()}}
+
+function tick(){const c=$('#clock');if(!c)return;const n=new Date();c.textContent=`${today()} (${n.toLocaleDateString('en-US',{weekday:'short'}).toUpperCase()}) ${n.toLocaleTimeString('en-GB')}`}
+setInterval(tick,1000);
+const Q=[['fn','First name','t',1],['mn','Middle name','t',0],['ln','Last name','t',1],['full','Full name','t',1],['dob','Date of birth','d',1],['gender','Gender',['Male','Female'],1],['city','City','t',1],['board','Board',['CBSE','GSEB'],1],['medium','Medium',['ENG','GUJ'],1],['std','Standard',[...Array(12)].map((_,i)=>String(i+1)),1],['stream','Stream',['SCI','COM','ART'],1],['type','Type',['Regular','DLSS'],1],['sport','Sport',['BB','BM','YT','KBD','CHS','TT','SWM','JUD'],1],['hostel','Hostel',['Boys Hostel','Girls Hostel'],1],['floor','Floor',['3','4'],1],['room','Room no',[...Array(10)].map((_,i)=>String(i+1)),1],['bed','Bed no',[...Array(10)].map((_,i)=>String(i+1)),1],['c1','Contact no 1','n',1],['c2','Contact no 2','n',0],['rem','Remarks','t',0]];
+const cfg=([k,,,m])=>({v:true,e:k!='full',m:!!m,...db.cfg[k]});
+const shown=q=>cfg(q).v&&(q[0]!='stream'||+form.std>10)&&(q[0]!='sport'||form.type=='DLSS');
+const full=()=>form.full=[form.fn,form.mn,form.ln].filter(Boolean).join(' ').trim();
+const list=t=>db.students.filter(s=>!t||s.type==t);
+const byName=(a,b)=>a.full.localeCompare(b.full);
+const opts=sel=>'<option value="">Select student</option>'+list().sort(byName).map(s=>`<option value="${s.id}" ${s.id==sel?'selected':''}>${esc(s.full)} (R${esc(s.room)})</option>`).join('');
+const who=e=>db.students.find(s=>s.id==e.sid)?.full||e.name;
+const bal=id=>db.money.filter(e=>e.sid==id).reduce((a,e)=>a+e.amt,0)/100;
+const rs=n=>`<span class="${n<0?'bad':'good'}">${n<0?'−':''}₹${Math.abs(n).toLocaleString('en-IN')}</span>`;
+const tbl=(h,r)=>`<div class="tw"><table><tr>${h.map(x=>'<th>'+x).join('')}</tr>${r.join('')}</table></div>`;
+let db={school:'My School and Hostel',students:[],draft:{},att:{},money:[],items:[],cfg:{}},user=null,form={},editId=null,adate,led='';
+const page='Attendance',save=()=>window.sync&&sync();
+function render(){$('#app').innerHTML=`<header><b>${esc(db.school)}</b><div>${esc(user)} (Admin)<small id="clock"></small></div></header><nav>${['Students', 'Attendance', 'Money', 'Deposits', 'Settings'].map(p=>`<a class="${p==page?'on':''}" href="${p.toLowerCase()}.html">${p}</a>`).join('')}<button onclick="logout()">Logout</button></nav><main id="main"></main>`;tick();window[page]()}
+function Attendance(){adate=adate||today();const rec=db.draft[adate]||db.att[adate]?.marks||{},all=list();
+const done=all.filter(s=>rec[s.id]&&(rec[s.id]!='T'||s.type=='DLSS')).length;
+$('#main').innerHTML=`<div class="box"><label>Date</label>${dateIn('ad',adate)}<p>${done} of ${all.length} marked. ${db.draft[adate]?'Draft saved, not final.':db.att[adate]?'<span class="good">Final, saved by '+esc(db.att[adate].by)+'.</span>':''}</p></div>`+['Regular','DLSS'].map(t=>`<div class="box"><h3>${t}</h3><div class="tw"><table>${list(t).sort((a,b)=>String(a.hostel).localeCompare(String(b.hostel))||a.floor-b.floor||a.room-b.room||byName(a,b)).map(s=>`<tr><td>${esc(s.hostel?.split(' ')[0])} F${esc(s.floor)} R${esc(s.room)}<td style="white-space:normal">${esc(s.full)}<td><div class="r" style="flex-wrap:nowrap">${(t=='DLSS'?['P','A','T']:['P','A']).map(x=>`<button class="${rec[s.id]==x?'on':''}" onclick="mark('${s.id}','${x}')">${x}</button>`).join('')}</div></tr>`).join('')}</table></div></div>`).join('')+`<button class="p" ${all.length&&done==all.length&&db.draft[adate]?'':'disabled'} onclick="finalise()">Save attendance</button><div class="box" style="margin-top:14px"><h3>Saved records</h3>${Object.keys(db.att).sort((a,b)=>iso(b).localeCompare(iso(a))).map(d=>{const v=Object.values(db.att[d].marks),n=x=>v.filter(y=>y==x).length;return`<p><button onclick="adate='${d}';render()">${d}</button> P ${n('P')}, A ${n('A')}, T ${n('T')}</p>`}).join('')||'<p class="mut">No attendance saved yet.</p>'}</div>`;
+$('#ad').oninput=function(){slash(this);if(valid(this.value)&&iso(this.value)<=iso(today())){adate=this.value;render()}}}
+function mark(id,x){db.draft[adate]={...(db.draft[adate]||db.att[adate]?.marks),[id]:x};save();const y=scrollY;render();scrollTo(0,y)}
+function finalise(){dlg.innerHTML=`<h3>Confirm with your PIN</h3>${pinIn('cpin')}<p id="msg"></p><div class="r"><button class="p" id="ok">Save attendance</button><button onclick="dlg.close()">Cancel</button></div>`;dlg.showModal();
+$('#ok').onclick=async()=>{if(await hash($('#cpin').value)!=db.admin.pin)return $('#msg').textContent='Wrong PIN.';db.att[adate]={marks:db.draft[adate],by:user,at:new Date().toISOString()};delete db.draft[adate];save();dlg.close();render()}}
+
+</script>
+<script type="module">
+const V='https://www.gstatic.com/firebasejs/13.5.1/firebase-';
+const {initializeApp}=await import(V+'app.js');
+const A=await import(V+'auth.js'),F=await import(V+'firestore.js');
+const app=initializeApp({apiKey:"AIzaSyB8LeHXwWHRI0nt774k9bsiluLVheOD41s",authDomain:"urmi-school-hostel.firebaseapp.com",projectId:"urmi-school-hostel",storageBucket:"urmi-school-hostel.firebasestorage.app",messagingSenderId:"806879280148",appId:"1:806879280148:web:ee0de6e5364947cc583b01"});
+const auth=A.getAuth(app),fs=F.getFirestore(app),ref=p=>F.doc(fs,p);
+await A.setPersistence(auth,A.browserSessionPersistence);
+const mail=u=>u.toLowerCase()+'@urmi-school-hostel.app';
+let last={},pending=0;
+function docs(){const m={'meta/public':{school:db.school},'cfg/form':db.cfg};
+for(const s of db.students)m['students/'+s.id]=s;
+for(const c of['money','items'])for(const e of db[c]){e._id=e._id||Date.now()+'-'+Math.random().toString(36).slice(2,8);m[c+'/'+e._id]=e}
+for(const c of['att','draft'])for(const d in db[c])m[c+'/'+iso(d)]={...db[c][d],date:d};
+return Object.fromEntries(Object.entries(m).map(([k,v])=>[k,JSON.stringify(v)]))}
+window.sync=async()=>{const now=docs(),b=F.writeBatch(fs),old=last;let n=0;
+for(const k in now)if(now[k]!==old[k]){b.set(ref(k),JSON.parse(now[k]));n++}
+for(const k in old)if(!(k in now)){b.delete(ref(k));n++}
+if(!n)return;last=now;pending++;
+try{await b.commit()}catch(e){alertBox('NOT saved: '+esc(e.code||e.message)+'. Reload the page and enter it again.')}finally{pending--}};
+addEventListener('beforeunload',e=>{if(pending)e.preventDefault()});
+window.logout=async()=>{await A.signOut(auth)};
+window.finalise=()=>{dlg.innerHTML=`<h3>Confirm with your PIN</h3>${pinIn('cpin')}<p id="msg"></p><div class="r"><button class="p" id="ok">Save attendance</button><button onclick="dlg.close()">Cancel</button></div>`;dlg.showModal();
+$('#ok').onclick=async()=>{try{await A.reauthenticateWithCredential(auth.currentUser,A.EmailAuthProvider.credential(auth.currentUser.email,$('#cpin').value))}catch(e){return $('#msg').textContent='Wrong PIN or no internet.'}
+db.att[adate]={marks:db.draft[adate],by:user,at:new Date().toISOString()};delete db.draft[adate];save();dlg.close();render()}};
+A.onAuthStateChanged(auth,async u=>{if(!u)return location.replace('index.html');
+try{const get=async c=>(await F.getDocs(F.collection(fs,c))).docs;
+const a=await F.getDoc(ref('meta/admin'));user=a.data().userId;
+db.school=(await F.getDoc(ref('meta/public'))).data()?.school||db.school;
+db.students=(await get('students')).map(d=>d.data());
+for(const c of['money','items'])db[c]=(await get(c)).sort((x,y)=>x.id.localeCompare(y.id)).map(d=>d.data());
+for(const c of['att','draft'])for(const d of await get(c))db[c][d.data().date]=d.data();
+db.cfg=(await F.getDoc(ref('cfg/form'))).data()||{};
+last=docs();render()}catch(e){$('#app').innerHTML='<p style="padding:20px">Could not load data ('+esc(e.code||e.message)+'). Check internet and Firestore rules.</p><button onclick="logout()">Back to login</button>'}});
+</script></body></html>
