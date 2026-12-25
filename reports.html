@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reports</title>
+<style>
+:root{color-scheme:light;--bg:#eef2f6;--card:#fff;--ink:#132a40;--mut:#5b6b7c;--line:#d3dde6;--acc:#0b6e69;--head:#123049;--good:#137a43;--bad:#bd2f2f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e1822;--card:#172533;--ink:#e6eef5;--mut:#9cafc0;--line:#2d4154;--acc:#2aa79f;--head:#0a2236;--good:#4cc783;--bad:#ff7b72}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e1822;--card:#172533;--ink:#e6eef5;--mut:#9cafc0;--line:#2d4154;--acc:#2aa79f;--head:#0a2236;--good:#4cc783;--bad:#ff7b72}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px Figtree,system-ui,sans-serif}
+header{background:var(--head);color:#fff;padding:12px 16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}header b{font-size:19px}header small{display:block;opacity:.85}
+nav{display:flex;overflow-x:auto;background:var(--card);border-bottom:1px solid var(--line)}
+button{font:600 14px Figtree,system-ui;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:9px 14px;cursor:pointer}
+button.p,button.on{background:var(--acc);border-color:var(--acc);color:#fff}button:disabled{opacity:.4;cursor:default}
+nav button{border:0;border-radius:0;white-space:nowrap}
+main{padding:14px;max-width:1100px;margin:auto}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.narrow{max-width:360px;margin:8vh auto}
+label{display:block;font-weight:600;margin:10px 0 4px}
+input,select{width:100%;font:16px Figtree,system-ui;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+input:disabled{opacity:.65}.r{display:flex;flex-wrap:wrap;gap:6px}.r button{padding:7px 12px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 14px}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+dialog{width:min(760px,96vw);max-height:90vh;border:0;border-radius:14px;background:var(--card);color:var(--ink);padding:18px}dialog::backdrop{background:#0009}
+.good{color:var(--good)}.bad{color:var(--bad)}.mut{color:var(--mut)}#msg{color:var(--bad);font-weight:600;min-height:20px}
+nav a{padding:10px 14px;color:var(--ink);text-decoration:none;font-weight:600;white-space:nowrap}nav a.on{background:var(--acc);color:#fff}header{position:sticky;top:0;z-index:5;background:linear-gradient(110deg,rgba(67,56,202,.88),rgba(13,148,136,.84),rgba(219,39,119,.8));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 8px 24px #1e1b4b33;align-items:center}
+header b{display:flex;align-items:center;gap:10px;font:800 20px Outfit,sans-serif}
+header b:before{content:'';width:40px;height:40px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='white'/%3E%3Cpath d='M5 16l15-8 15 8-15 8z' fill='%234338ca'/%3E%3Cpath d='M11 22v7q9 7 18 0v-7l-9 5z' fill='%230d9488'/%3E%3C/svg%3E") center/contain}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;min-height:100vh}h2,h3{font-family:Outfit,sans-serif}
+body:before{content:'';position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 10% 20%,#818cf855,transparent 40%),radial-gradient(circle at 90% 30%,#2dd4bf4d,transparent 40%),radial-gradient(circle at 50% 95%,#f472b640,transparent 45%),var(--bg)}
+nav{background:var(--card);padding:6px;gap:4px}nav a,nav button{border-radius:20px}nav a.on{background:linear-gradient(110deg,#4338ca,#0d9488)}
+.box{border-radius:18px;box-shadow:0 10px 30px #1e1b4b14}
+button{transition:transform .15s,box-shadow .2s}button:active{transform:scale(.94)}button.p{background:linear-gradient(110deg,#4338ca,#0d9488);border:0}button:hover:enabled{box-shadow:0 4px 14px #4338ca33}
+input,select{transition:border-color .2s,box-shadow .2s}input:focus,select:focus{outline:0;border-color:#6366f1;box-shadow:0 0 0 4px #6366f133}
+tr{transition:background .2s}tr:hover{background:#6366f114}
+dialog[open]{animation:up .28s ease-out}main.in>*{animation:up .4s ease-out both}main.in>*:nth-child(2){animation-delay:.08s}main.in>*:nth-child(3){animation-delay:.16s}.narrow{animation:up .4s ease-out}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}@keyframes spin{to{transform:rotate(360deg)}}
+.load{text-align:center;padding:30vh 0}.load:before{content:'';display:block;width:46px;height:46px;margin:0 auto 12px;border:5px solid #6366f133;border-top-color:#4338ca;border-radius:50%;animation:spin .8s linear infinite}
+.syncing main{opacity:.65;pointer-events:none}.syncing main:before{content:'Updating latest data…';display:block;text-align:center;font-weight:700}
+.ph{display:inline-flex;gap:5px;align-items:center}.ph a,.ph button{padding:5px 9px;border-radius:8px;border:1px solid var(--line);font-size:12px;font-weight:700;text-decoration:none;color:var(--ink)}.ph a.wa{background:#15803d;color:#fff}.ph a.cl{background:#1d4ed8;color:#fff}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style><link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js"><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js"><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800&family=Nunito:wght@500;800&display=swap" rel="stylesheet"><style>header{background:linear-gradient(120deg,#0b3aa8,#1d4ed8,#2563eb)!important;color:#fff;font-family:Poppins,sans-serif;font-weight:700}header b{font:800 21px Poppins,sans-serif;flex:1 1 100%}.hr{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px}
+#clock{display:inline-block;font:800 20px Poppins,monospace;padding:5px 14px;border-radius:12px;background:#fff;color:#0b3aa8;animation:glow 4s linear infinite}@keyframes glow{0%,100%{box-shadow:0 0 14px #67e8f9}33%{box-shadow:0 0 14px #fde047}66%{box-shadow:0 0 14px #f9a8d4}}
+button.out{background:#dc2626;border-color:#fff;color:#fff}
+body[data-p=Home]{--acc:#1d4ed8}body[data-p=Students]{--acc:#7c3aed}body[data-p=Attendance]{--acc:#0f766e}body[data-p=Reports]{--acc:#c2410c}body[data-p=Money]{--acc:#15803d}body[data-p=Deposits]{--acc:#be185d}body[data-p=Settings]{--acc:#475569}
+button.p,nav a.on,button.on{background:var(--acc)!important;color:#fff!important}.box{border-top:4px solid var(--acc)}th{color:var(--acc)}table{font-family:Nunito,sans-serif}.nm{font-weight:800;color:var(--ink)}
+.P{color:#15803d}.A{color:#dc2626}.T{color:#1d4ed8}button.mP.sel{background:#15803d;color:#fff}button.mA.sel{background:#dc2626;color:#fff}button.mT.sel{background:#1d4ed8;color:#fff}
+.hero{background:linear-gradient(120deg,#eff6ff,#fdf4ff)}tr.sum{font-weight:800;background:#eff6ff}tr.sub{font-size:13px}.so{font-size:11px;padding:2px 6px}.x{position:sticky;top:0;float:right;background:#dc2626;color:#fff;z-index:2}
+.zero{color:#1d4ed8}.bal{font:800 20px Poppins,sans-serif}.pf th,.pf td{white-space:normal}.rec{padding:10px 0;border-bottom:1px solid var(--line)}.sheet td,.sheet th{border:1px solid var(--line)}
+@media print{*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;animation:none!important}body:before,header,nav,main>*:not(#out),dialog{display:none!important}main{max-width:none;padding:0}.box{box-shadow:none;border:0;padding:0}.tw{overflow:visible}table{white-space:normal;font-size:9px}th,td{padding:3px}}</style></head>
+<body><div id="app"><p class="load">Loading…</p></div><dialog id="dlg"></dialog>
+<script>(()=>{let e='';const show=()=>{const a=document.getElementById('app');if(a&&a.textContent.includes('Loading'))a.innerHTML='<div class="box narrow"><h3>Page could not start</h3><p id="why"></p><p>Check: internet, Firestore Database created, rules published, Email/Password enabled. Send a screenshot of this message.</p></div>',document.getElementById('why').textContent=e||'No reply from Firebase after 15 seconds.'};addEventListener('error',x=>{e=x.message;show()});addEventListener('unhandledrejection',x=>{e=String(x.reason&&x.reason.message||x.reason);show()});setTimeout(show,15000)})()</script>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const today=()=>new Date().toLocaleDateString('en-GB');
+const iso=d=>d.split('/').reverse().join('-');
+const valid=d=>{const x=new Date(iso(d));return /^\d\d\/\d\d\/\d{4}$/.test(d)&&!isNaN(x)&&x.toISOString().slice(0,10)==iso(d)};
+const title=s=>s.toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase());
+const pinIn=id=>`<input id="${id}" type="password" inputmode="numeric" maxlength="6" autocomplete="off" oninput="this.value=this.value.replace(/\\D/g,'')">`;
+const dateIn=(id,v='')=>`<div style="display:flex;gap:6px"><input id="${id}" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY" value="${v}" oninput="slash(this)"><input type="date" style="width:48px" aria-label="Calendar" onchange="if(this.value){const t=this.previousElementSibling;t.value=this.value.split('-').reverse().join('/');t.oninput()}"></div>`;
+function slash(e){const d=e.value.replace(/\D/g,'').slice(0,8);e.value=[d.slice(0,2),d.slice(2,4),d.slice(4)].filter(Boolean).join('/');if(e.id=='f_dob')form.dob=e.value}
+function alertBox(t,yes){const d=$('#dlg');d.innerHTML=`<p>${t}</p><div class="r">${yes?'<button class="p" id="yes">Confirm</button>':''}<button onclick="dlg.close()">Close</button></div>`;d.open||d.showModal();if(yes)$('#yes').onclick=()=>{d.close();yes()}}
+
+function tick(){const c=$('#clock');if(!c)return;const n=new Date();c.textContent=`${today()} (${n.toLocaleDateString('en-US',{weekday:'short'}).toUpperCase()}) ${n.toLocaleTimeString('en-GB')}`}
+setInterval(tick,1000);
+const phone=n=>/^\d{10}$/.test(n||'')?`<span class="ph">${n}<button onclick="copyNo('${n}',this)">Copy</button><a class="wa" href="https://wa.me/91${n}" target="_blank" rel="noopener">WhatsApp</a><a class="cl" href="tel:${n}">Call</a></span>`:esc(n);
+function copyNo(n,b){navigator.clipboard.writeText(n).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)},()=>alertBox('Could not copy '+n))}
+const Q=[['fn','First name','t',1],['mn','Middle name','t',0],['ln','Last name','t',1],['full','Full name','t',1],['dob','Date of birth','d',1],['gender','Gender',['Male','Female'],1],['city','City','t',1],['board','Board',['CBSE','GSEB'],1],['medium','Medium',['ENG','GUJ'],1],['std','Standard',[...Array(12)].map((_,i)=>String(i+1)),1],['stream','Stream',['SCI','COM','ART'],1],['type','Type',['Regular','DLSS'],1],['sport','Sport',['BB','BM','YT','KBD','CHS','TT','SWM','JUD'],1],['hostel','Hostel',['Boys Hostel','Girls Hostel'],1],['floor','Floor',['3','4'],1],['room','Room no',[...Array(10)].map((_,i)=>String(i+1)),1],['bed','Bed no',[...Array(10)].map((_,i)=>String(i+1)),1],['c1','Contact no 1','n',1],['c2','Contact no 2','n',0],['rem','Remarks','t',0]];
+const cfg=([k,,,m])=>({v:true,e:k!='full',m:['fn','ln'].includes(k),...db.cfg[k]});
+const shown=q=>cfg(q).v&&(q[0]!='stream'||+form.std>10)&&(q[0]!='sport'||form.type=='DLSS');
+const full=()=>form.full=[form.fn,form.mn,form.ln].filter(Boolean).join(' ').trim();
+const list=t=>db.students.filter(s=>!t||s.type==t);
+const byName=(a,b)=>a.full.localeCompare(b.full);
+const opts=sel=>'<option value="">Select student</option>'+list().sort(byName).map(s=>`<option value="${s.id}" ${s.id==sel?'selected':''}>${esc(s.full)} (R${esc(s.room)})</option>`).join('');
+const who=e=>db.students.find(s=>s.id==e.sid)?.full||e.name;
+const bal=id=>db.money.filter(e=>e.sid==id).reduce((a,e)=>a+e.amt,0)/100;
+const rs=n=>`<span class="${n<0?'bad':'good'}">${n<0?'−':''}₹${Math.abs(n).toLocaleString('en-IN')}</span>`;
+const tbl=(h,r)=>`<div class="tw"><table><tr>${h.map(x=>'<th>'+x).join('')}</tr>${r.join('')}</table></div>`;
+let db={school:'My School and Hostel',students:[],draft:{},att:{},money:[],items:[],cfg:{}},user=null,form={},editId=null,adate,led='';
+const page='Reports',save=()=>window.sync&&sync();
+function render(){$('#app').innerHTML=`<header><b>${esc(db.school)}</b><div>${esc(user)} (Admin)<small id="clock"></small></div></header><nav>${['Students', 'Attendance', 'Money', 'Deposits', 'Settings'].map(p=>`<a class="${p==page?'on':''}" href="${p.toLowerCase()}.html">${p}</a>`).join('')}<button onclick="logout()">Logout</button></nav><main id="main"></main>`;tick();window[page]();if(!window.seen){$('#main').classList.add('in');window.seen=1;setTimeout(()=>$('#main')?.classList.remove('in'),900)}}
+function Students(){$('#main').innerHTML=`<div class="bar"><b>${list().length} students</b><button class="p" onclick="openForm()">Add student</button></div>`+['Regular','DLSS'].map(t=>`<div class="box"><h3>${t} (${list(t).length})</h3><div class="tw"><table><tr>${Q.filter(q=>cfg(q).v&&!['fn','mn','ln'].includes(q[0])).map(q=>`<th>${q[1]}`).join('')}<th></tr>${list(t).sort(byName).map(s=>`<tr>${Q.filter(q=>cfg(q).v&&!['fn','mn','ln'].includes(q[0])).map(q=>`<td>${q[2]=='n'?phone(s[q[0]]):esc(s[q[0]])}`).join('')}<td><button onclick="openForm('${s.id}')">Edit</button></tr>`).join('')}</table></div></div>`).join('')}
+function openForm(id){editId=id||null;form=id?{...db.students.find(s=>s.id==id)}:{};drawForm();dlg.showModal()}
+function drawForm(note=''){const top=dlg.scrollTop;dlg.innerHTML=`<h3>${editId?'Edit':'Add'} student</h3><div class="g">${Q.filter(shown).map(q=>{const[k,l,t]=q,c=cfg(q),v=esc(form[k]),dis=c.e?'':'disabled';let h;
+if(Array.isArray(t))h=k=='std'||k=='room'||k=='bed'?`<select ${dis} onchange="pick('${k}',this.value)"><option value="">Select</option>${t.map(o=>`<option ${form[k]==o?'selected':''}>${o}</option>`).join('')}</select>`:`<div class="r">${t.map(o=>`<button ${dis} class="${form[k]==o?'on':''}" onclick="pick('${k}','${o}')">${o}</button>`).join('')}</div>`;
+else if(t=='d')h=c.e?dateIn('f_dob',v):`<input disabled value="${v}">`;
+else h=`<input id="f_${k}" ${dis} value="${v}" ${t=='n'?'type="tel" inputmode="numeric" maxlength="10"':'autocapitalize="words"'} oninput="typed('${k}',this,'${t}')">`;
+return`<div><label>${l}${c.m?' *':''}</label>${h}</div>`}).join('')}</div><p id="msg"></p><p class="good">${note}</p><div class="r"><button class="p" onclick="addStudent()">${editId?'Save changes':'Add student'}</button><button onclick="dlg.close();render()">Close</button>${editId?'<button class="bad" onclick="delStudent()">Delete</button>':''}</div>`;dlg.scrollTop=top}
+function pick(k,v){form[k]=v;drawForm()}
+function typed(k,e,t){const p=e.selectionStart,v=t=='n'?e.value.replace(/\D/g,''):title(e.value);if(v!=e.value){e.value=v;e.setSelectionRange(p,p)}form[k]=e.value;if(['fn','mn','ln'].includes(k)){full();const f=$('#f_full');if(f)f.value=form.full}}
+function addStudent(){full();const m=t=>$('#msg').textContent=t;
+for(const q of Q.filter(shown)){const[k,l,t]=q,v=(form[k]||'').trim();if(cfg(q).m&&cfg(q).e&&!v)return m(l+' is required.');if(v&&t=='n'&&v.length!=10)return m(l+' must be 10 digits.');if(v&&t=='d'&&(!valid(v)||iso(v)>iso(today())))return m('Enter a real date of birth.')}
+if(+form.std<11)delete form.stream;if(form.type!='DLSS')delete form.sport;form.type=form.type||'Regular';
+if(form.room&&form.bed&&db.students.some(s=>s.id!=editId&&['hostel','floor','room','bed'].every(k=>s[k]==form[k])))return m('That bed is already taken.');
+if(editId)db.students=db.students.map(s=>s.id==editId?{...form}:s);else db.students.push({...form,id:'s'+Date.now()});save();
+if(editId){dlg.close();return render()}const n=form.full;form={};render();drawForm(esc(n)+' added. Enter the next student.');dlg.scrollTop=0}
+function delStudent(){alertBox('Delete this student? Past money and item entries are kept.',()=>{db.students=db.students.filter(s=>s.id!=editId);save();render()})}
+
+const PG=['Home','Students','Attendance','Reports','Money','Deposits','Settings'];
+const dow=d=>new Date(iso(d)+'T00:00').toLocaleDateString('en-US',{weekday:'short'}).toUpperCase();
+const stamp=s=>{const d=new Date(s);return d.toLocaleDateString('en-GB')+' '+d.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',second:'2-digit'})};
+const cols=()=>Q.filter(q=>cfg(q).v&&!['fn','mn','ln'].includes(q[0]));
+function tick(){const c=$('#clock');if(!c)return;const n=new Date();c.textContent=n.toLocaleTimeString('en-GB');const d=$('#date');if(d)d.textContent=today()+' ('+dow(today())+')'}
+function render(){document.body.dataset.p=page;$('#app').innerHTML=`<header><b>${esc(db.school)}</b><div class="hr"><span>👤 ${esc(user)} (Admin)</span><span id="date"></span></div><div class="hr"><span id="clock"></span><button class="out" onclick="logout()">Logout</button></div></header><nav>${PG.map(p=>`<a class="${p==page?'on':''}" href="${p.toLowerCase()}.html">${p}</a>`).join('')}</nav><main id="main"></main>`;tick();window[page]();if(!window.seen){window.seen=1;$('#main').classList.add('in');setTimeout(()=>$('#main')?.classList.remove('in'),900)}}
+/* Home */
+let hd,hx=false;
+function Home(){hd=hd||today();const h=new Date().getHours(),g=h>=5&&h<12?'Good Morning ☀️':h>=12&&h<17?'Good Afternoon 🌤️':h>=17&&h<21?'Good Evening 🌇':'Good Night 🌙';
+const m=db.att[hd]?.marks||db.draft[hd]||{};
+const row=(n,l,cls='')=>{const c=x=>l.filter(s=>m[s.id]==x).length;return`<tr class="${cls}"><td>${n}<td class="P">${c('P')}<td class="A">${c('A')}<td class="T">${c('T')}<td><b>${c('P')+c('A')+c('T')}</b></tr>`};
+const D=list('DLSS'),sp=Q.find(q=>q[0]=='sport')[2];
+$('#main').innerHTML=`<div class="box hero"><h2>${g}, ${esc(user)}</h2><p>${list().length} students</p></div><div class="box"><label>Attendance date</label>${dateIn('hd',hd)}<p class="mut">${db.att[hd]?'Final record':db.draft[hd]?'Draft, not final':'No attendance for this date'}</p>`+tbl(['Type','P','A','T','Total'],[row('Regular',list('Regular')),row(`DLSS <button onclick="hx=!hx;render()">${hx?'−':'+'}</button>`,D),...(hx?[...sp.map(x=>row('DLSS / '+x,D.filter(s=>s.sport==x),'sub')),row('DLSS / No sport',D.filter(s=>!s.sport),'sub'),row('All DLSS',D,'sum')]:[]),row('Total',list(),'sum')])+'</div>';
+$('#hd').oninput=function(){slash(this);if(valid(this.value)){hd=this.value;render()}}}
+/* Students */
+let FT={},so={k:'full',d:1},fopen=false;
+const FK=['city','std','stream','medium','board','type','sport','room'],num=['std','floor','room','bed','c1','c2'];
+function Students(){const sel=k=>{const q=Q.find(q=>q[0]==k),o=Array.isArray(q[2])?q[2]:[...new Set(list().map(s=>s.city).filter(Boolean))].sort();return`<div><label>${q[1]}</label><select onchange="FT['${k}']=this.value;res()"><option value="">All</option>${o.map(x=>`<option ${FT[k]==x?'selected':''}>${esc(x)}</option>`).join('')}</select></div>`};
+$('#main').innerHTML=`<div class="bar"><button onclick="fopen=!fopen;render()">${fopen?'− Hide':'+ Search, filter, sort'}</button><button class="p" onclick="openForm()">Add student</button></div>${fopen?`<div class="box"><input id="sq" type="search" placeholder="Search name or city" value="${esc(FT.q)}" oninput="FT.q=this.value;res()"><div class="g">${FK.map(sel).join('')}<div><label>DOB from</label>${dateIn('from',FT.from||'')}</div><div><label>DOB to</label>${dateIn('to',FT.to||'')}</div></div><p><button onclick="FT={};render()">Clear all</button></p></div>`:''}<div id="res"></div>`;
+for(const k of['from','to'])if($('#'+k)&&fopen)$('#'+k).oninput=function(){slash(this);FT[k]=this.value;res()};res()}
+function sortBy(k){so={k,d:so.k==k?-so.d:1};res()}
+function res(){const t=(FT.q||'').trim().toLowerCase(),a=valid(FT.from||'')&&iso(FT.from),b=valid(FT.to||'')&&iso(FT.to);
+const l=list().filter(s=>(!t||[s.fn,s.mn,s.ln,s.full,s.city].some(v=>(v||'').toLowerCase().includes(t)))&&FK.every(k=>!FT[k]||s[k]==FT[k])&&(!a||s.dob&&iso(s.dob)>=a)&&(!b||s.dob&&iso(s.dob)<=b)).sort((x,y)=>{const k=so.k,v=s=>k=='dob'?(s.dob?iso(s.dob):''):s[k]||'';return so.d*(num.includes(k)?v(x)-v(y):String(v(x)).localeCompare(String(v(y))))});
+const mark=k=>so.k!=k?'↕':num.includes(k)?(so.d>0?'Low→High':'High→Low'):k=='dob'?(so.d>0?'Old→New':'New→Old'):so.d>0?'A→Z':'Z→A';
+$('#res').innerHTML=`<b>${l.length} shown</b>`+['Regular','DLSS'].map(ty=>{const r=l.filter(s=>(s.type||'Regular')==ty);return`<div class="box"><h3>${ty} (${r.length})</h3>${tbl(cols().map(q=>`${q[1]} <button class="so" onclick="sortBy('${q[0]}')">${mark(q[0])}</button>`),r.map(s=>`<tr>${cols().map(q=>`<td>${q[0]=='full'?`<a class="nm" href="#" onclick="profile('${s.id}');return false">${esc(s.full)}</a>`:q[2]=='n'?phone(s[q[0]]):esc(s[q[0]])}`).join('')}</tr>`))}</div>`}).join('')}
+const bc=n=>n>0?'good':n<0?'bad':'zero';
+function profile(id){const s=db.students.find(s=>s.id==id),n=bal(id),it=db.items.filter(e=>e.sid==id&&!e.out);
+dlg.innerHTML=`<button class="x" aria-label="Close" onclick="dlg.close()">✕</button><h2>${esc(s.full)}</h2><p class="bal ${bc(n)}">Balance: ₹${n}</p>${it.length?'<h3>Deposited items</h3>'+it.map(e=>`<p>${e.date} – ${esc(e.item)} ${esc(e.note)}</p>`).join(''):''}<table class="pf">${Q.filter(q=>cfg(q).v).map(q=>`<tr><th>${q[1]}<td>${q[2]=='n'?phone(s[q[0]]):esc(s[q[0]])}</tr>`).join('')}</table><div class="r"><button class="p" onclick="copyAll('${id}',this)">Copy details</button><button onclick="openForm('${id}')">Edit</button><button class="bad" onclick="editId='${id}';delStudent()">Delete</button></div>`;dlg.open||dlg.showModal();dlg.scrollTop=0}
+function copyAll(id,b){const s=db.students.find(s=>s.id==id);navigator.clipboard.writeText(Q.filter(q=>cfg(q).v).map(q=>q[1]+' : '+(s[q[0]]||'')).join('\n')).then(()=>b.textContent='Copied')}
+/* Attendance */
+function copyLast(){const d=Object.keys(db.att).filter(d=>iso(d)<iso(adate)).sort((a,b)=>iso(a).localeCompare(iso(b))).pop();if(!d)return alertBox('No earlier saved attendance.');
+const go=()=>{const m={};for(const s of list()){const v=db.att[d].marks[s.id];if(v&&(v!='T'||s.type=='DLSS'))m[s.id]=v}db.draft[adate]=m;save();render()};alertBox(`Copy attendance of ${d} to ${adate}? Current marks for this date will be replaced.`,go)}
+function Attendance(){adate=adate||today();const rec=db.draft[adate]||db.att[adate]?.marks||{},all=list(),done=all.filter(s=>rec[s.id]&&(rec[s.id]!='T'||s.type=='DLSS')).length;
+$('#main').innerHTML=`<div class="box"><label>Date</label>${dateIn('ad',adate)}<p>${done} of ${all.length} marked. ${db.draft[adate]?'Draft, not final.':db.att[adate]?'Final.':''}</p><button onclick="copyLast()">Copy last attendance</button></div>`+['Regular','DLSS'].map(t=>`<div class="box"><h3>${t}</h3>${tbl(['Room','Name','Mark'],list(t).sort((a,b)=>String(a.hostel||'').localeCompare(String(b.hostel||''))||(a.room||0)-(b.room||0)||byName(a,b)).map(s=>`<tr><td>${esc((s.hostel||'-').split(' ')[0])} ${esc(s.room)}<td class="nm">${esc(s.full)}<td><div class="r" style="flex-wrap:nowrap">${(t=='DLSS'?['P','A','T']:['P','A']).map(x=>`<button class="m${x} ${rec[s.id]==x?'sel':''}" onclick="mark('${s.id}','${x}')">${x}</button>`).join('')}</div></tr>`))}</div>`).join('')+`<button class="p" ${all.length&&done==all.length&&db.draft[adate]?'':'disabled'} onclick="finalise()">Save attendance</button><div class="box" style="margin-top:14px"><h3>Saved records</h3>${Object.keys(db.att).sort((a,b)=>iso(b).localeCompare(iso(a))).map(d=>{const r=db.att[d],v=Object.values(r.marks),n=x=>String(v.filter(y=>y==x).length).padStart(2,'0');return`<div class="rec"><button onclick="adate='${d}';render()">${d}</button> <b class="P">P-${n('P')}</b>, <b class="A">A-${n('A')}</b>, <b class="T">T-${n('T')}</b><br><small>First saved: ${stamp(r.at)} by ${esc(r.by)}${r.mat?`<br>Modified: ${stamp(r.mat)} by ${esc(r.mby)}`:''}</small><br><button class="bad" onclick="delDay('${d}')">Delete</button></div>`}).join('')||'<p class="mut">None yet.</p>'}</div>`;
+$('#ad').oninput=function(){slash(this);if(valid(this.value)&&iso(this.value)<=iso(today())){adate=this.value;render()}}}
+/* Reports */
+let rp='profile',rid='',wk,wt='Regular',R;
+function Reports(){wk=wk||today();$('#main').innerHTML=`<div class="r">${[['profile','Student profile'],['all','All students'],['week','Weekly attendance']].map(([k,n])=>`<button class="${rp==k?'on':''}" onclick="rp='${k}';render()">${n}</button>`).join('')}</div><div class="box">${rp=='profile'?`<label>Search or select student</label><input id="rs" list="names" value="${esc(db.students.find(s=>s.id==rid)?.full)}" placeholder="Type a name"><datalist id="names">${list().sort(byName).map(s=>`<option value="${esc(s.full)}">`).join('')}</datalist>`:rp=='week'?`<label>Any date in the week</label>${dateIn('wd',wk)}<p class="r">${['Regular','DLSS'].map(t=>`<button class="${wt==t?'on':''}" onclick="wt='${t}';render()">${t}</button>`).join('')}</p>`:''}<div class="r" style="margin-top:10px"><button class="p" onclick="xlsx()">Excel</button><button class="p" onclick="pdf()">PDF</button><button onclick="print()">Print</button></div></div><div id="out"></div>`;
+if($('#rs')&&rp=='profile')$('#rs').oninput=function(){const s=list().find(s=>s.full==this.value);if(s){rid=s.id;show()}};
+if(rp=='week')$('#wd').oninput=function(){slash(this);if(valid(this.value)){wk=this.value;show()}};show()}
+function model(){if(rp=='profile'){const s=db.students.find(s=>s.id==rid);return s&&{t:'Student Profile - '+s.full,h:['Question','Answer'],r:Q.filter(q=>cfg(q).v).map(q=>[q[1],s[q[0]]||'-'])}}
+if(rp=='all')return{t:'All Students',land:1,h:cols().map(q=>q[1]),r:list().sort(byName).map(s=>cols().map(q=>s[q[0]]||''))};
+const m=new Date(iso(wk)+'T00:00');m.setDate(m.getDate()-(m.getDay()+6)%7);const ds=[...Array(7)].map((_,i)=>{const x=new Date(m);x.setDate(m.getDate()+i);return x.toLocaleDateString('en-GB')});
+return{t:`${wt} Attendance ${ds[0]} to ${ds[6]}`,land:1,week:1,h:['Name',...ds.map(d=>d.slice(0,2)+'\n'+dow(d))],r:list(wt).sort(byName).map(s=>[s.full+'\n('+[s.std,s.stream,s.medium,s.board,wt=='DLSS'&&s.sport].filter(Boolean).join(', ')+')',...ds.map(d=>db.att[d]?.marks[s.id]||'-')])}}
+function show(){R=model();$('#out').innerHTML=R?`<div class="box sheet"><h2>${esc(db.school)}</h2><h3>${esc(R.t)}</h3><style>@page{size:A4 ${R.land?'landscape':'portrait'};margin:10mm}</style>${tbl(R.h.map(x=>x.replace('\n','<br>')),R.r.map(r=>`<tr>${r.map((v,i)=>`<td class="${R.week&&i&&v!='P'?v:''}">${esc(v).replace('\n','<br><small>')}`).join('')}</tr>`))}</div>`:'<p class="mut">Select a student.</p>'}
+const lib=u=>new Promise((ok,no)=>{if(document.querySelector(`script[src$="${u}"]`))return ok();const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/'+u;s.onload=ok;s.onerror=()=>{s.remove();no()};document.head.append(s)});
+const fail=()=>alertBox('Download failed. Check internet and try again.');
+async function pdf(){if(!R)return;try{await lib('jspdf/2.5.1/jspdf.umd.min.js');await lib('jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js');const d=new jspdf.jsPDF({orientation:R.land?'l':'p',format:'a4'});d.setFontSize(14);d.text(db.school+' - '+R.t,10,12);
+d.autoTable({head:[R.h],body:R.r,startY:16,margin:10,theme:'grid',styles:{fontSize:R.h.length>10?5.5:9,cellPadding:R.h.length>10?1:2},headStyles:{fillColor:[29,78,216]},alternateRowStyles:{fillColor:[239,246,255]},didParseCell:c=>{if(R.week&&c.section=='body'&&c.column.index){const v=c.cell.raw;if(v=='A'||v=='T'){c.cell.styles.textColor=v=='A'?[200,30,30]:[29,78,216];c.cell.styles.fontStyle='bold'}}}});d.save(R.t.replace(/\W+/g,'_')+'.pdf')}catch(e){fail()}}
+async function xlsx(){if(!R)return;try{await lib('exceljs/4.4.0/exceljs.min.js');const w=new ExcelJS.Workbook(),s=w.addWorksheet('Report',{pageSetup:{paperSize:9,orientation:R.land?'landscape':'portrait',fitToPage:true,fitToWidth:1,fitToHeight:0,margins:{left:.4,right:.4,top:.5,bottom:.5,header:.2,footer:.2}}});
+s.addRow([db.school+' - '+R.t]).font={bold:true,size:14};s.mergeCells(1,1,1,R.h.length);s.addRow(R.h);R.r.forEach(r=>s.addRow(r));
+s.eachRow((row,n)=>{if(n>1)row.eachCell((c,i)=>{c.alignment={wrapText:true,vertical:'middle'};c.border={top:{style:'thin'},bottom:{style:'thin'},left:{style:'thin'},right:{style:'thin'}};const col=n==2?'FFFFFFFF':R.week&&i>1&&c.value=='A'?'FFC81E1E':R.week&&i>1&&c.value=='T'?'FF1D4ED8':null;if(col)c.font={bold:true,color:{argb:col}};if(n==2||n%2==0)c.fill={type:'pattern',pattern:'solid',fgColor:{argb:n==2?'FF1D4ED8':'FFEFF6FF'}}})});
+s.columns.forEach((c,i)=>c.width=R.week?(i?8:34):rp=='profile'?(i?40:24):16);const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([await w.xlsx.writeBuffer()]));a.download=R.t.replace(/\W+/g,'_')+'.xlsx';a.click()}catch(e){fail()}}
+try{const c=JSON.parse(sessionStorage.hsm);Object.assign(db,c.db);user=c.user;render();document.body.classList.add('syncing')}catch(e){}
+</script>
+<script type="module">
+const V='https://www.gstatic.com/firebasejs/13.5.1/firebase-';
+const {initializeApp}=await import(V+'app.js');
+const A=await import(V+'auth.js'),F=await import(V+'firestore.js');
+const app=initializeApp({apiKey:"AIzaSyB8LeHXwWHRI0nt774k9bsiluLVheOD41s",authDomain:"urmi-school-hostel.firebaseapp.com",projectId:"urmi-school-hostel",storageBucket:"urmi-school-hostel.firebasestorage.app",messagingSenderId:"806879280148",appId:"1:806879280148:web:ee0de6e5364947cc583b01"});
+const auth=A.getAuth(app),fs=F.getFirestore(app),ref=p=>F.doc(fs,p);
+await A.setPersistence(auth,A.browserSessionPersistence);
+const mail=u=>u.toLowerCase()+'@urmi-school-hostel.app';
+let last={},pending=0;
+const keep=()=>{try{localStorage.hsmSchool=db.school.replace(/[<>&]/g,'');sessionStorage.hsm=JSON.stringify({db,user})}catch(e){}};
+function docs(){const m={'meta/public':{school:db.school},'cfg/form':db.cfg};
+for(const s of db.students)m['students/'+s.id]=s;
+for(const c of['money','items'])for(const e of db[c]){e._id=e._id||Date.now()+'-'+Math.random().toString(36).slice(2,8);m[c+'/'+e._id]=e}
+for(const c of['att','draft'])for(const d in db[c])m[c+'/'+iso(d)]={...db[c][d],date:d};
+return Object.fromEntries(Object.entries(m).map(([k,v])=>[k,JSON.stringify(v)]))}
+window.sync=async()=>{const now=docs(),b=F.writeBatch(fs),old=last;let n=0;
+for(const k in now)if(now[k]!==old[k]){b.set(ref(k),JSON.parse(now[k]));n++}
+for(const k in old)if(!(k in now)){b.delete(ref(k));n++}
+if(!n)return;last=now;keep();pending++;
+try{await b.commit()}catch(e){alertBox('NOT saved: '+esc(e.code||e.message)+'. Reload the page and enter it again.')}finally{pending--}};
+addEventListener('beforeunload',e=>{if(pending)e.preventDefault()});
+window.logout=async()=>{sessionStorage.removeItem('hsm');await A.signOut(auth)};
+window.delDay=d=>{dlg.innerHTML=`<h3>Delete attendance of ${d}?</h3><p>Enter PIN</p>${pinIn('dpin')}<p id="msg"></p><div class="r"><button class="p" id="del">Delete</button><button onclick="dlg.close()">Cancel</button></div>`;dlg.showModal();
+$('#del').onclick=async()=>{try{await A.reauthenticateWithCredential(auth.currentUser,A.EmailAuthProvider.credential(auth.currentUser.email,$('#dpin').value))}catch(e){return $('#msg').textContent='Wrong PIN or no internet.'}delete db.att[d];delete db.draft[d];save();dlg.close();render()}};
+window.finalise=()=>{dlg.innerHTML=`<h3>Confirm with your PIN</h3>${pinIn('cpin')}<p id="msg"></p><div class="r"><button class="p" id="ok">Save attendance</button><button onclick="dlg.close()">Cancel</button></div>`;dlg.showModal();
+$('#ok').onclick=async()=>{try{await A.reauthenticateWithCredential(auth.currentUser,A.EmailAuthProvider.credential(auth.currentUser.email,$('#cpin').value))}catch(e){return $('#msg').textContent='Wrong PIN or no internet.'}
+const o=db.att[adate],now=new Date().toISOString();db.att[adate]={marks:db.draft[adate],by:o?o.by:user,at:o?o.at:now,...(o?{mby:user,mat:now}:{})};delete db.draft[adate];save();dlg.close();render()}};
+A.onAuthStateChanged(auth,async u=>{if(!u){sessionStorage.removeItem('hsm');return location.replace('index.html')}
+try{const get=async c=>(await F.getDocs(F.collection(fs,c))).docs;
+const[a,pub,cf,st,mo,it,at,dr]=await Promise.all([...['meta/admin','meta/public','cfg/form'].map(p=>F.getDoc(ref(p))),...['students','money','items','att','draft'].map(get)]);
+user=a.data().userId;db.school=pub.data()?.school||db.school;db.cfg=cf.data()||{};db.students=st.map(d=>d.data());
+const ord=l=>l.sort((x,y)=>x.id.localeCompare(y.id)).map(d=>d.data());db.money=ord(mo);db.items=ord(it);
+db.att={};db.draft={};for(const d of at)db.att[d.data().date]=d.data();for(const d of dr)db.draft[d.data().date]=d.data();
+document.body.classList.remove('syncing');keep();
+last=docs();render()}catch(e){$('#app').innerHTML='<p style="padding:20px">Could not load data ('+esc(e.code||e.message)+'). Check internet and Firestore rules.</p><button onclick="logout()">Back to login</button>'}});
+</script></body></html>
